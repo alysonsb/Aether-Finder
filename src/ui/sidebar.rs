@@ -5,6 +5,7 @@ use egui::{
 use std::path::PathBuf;
 
 use crate::fs_engine::format_size;
+use crate::i18n::{tr, Lang};
 use crate::icons::{paint_drive_icon, paint_sidebar_glyph, SidebarGlyph};
 use crate::state::{ActiveDialog, AetherApp};
 use crate::theme::MacPalette;
@@ -42,6 +43,7 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
             card_frame.show(ui, |ui| {
                 ui.set_min_height(ui.available_height());
 
+                let lang = app.lang();
                 let current_dir = app.current_tab().current_dir.clone();
                 let active_tag = app.current_tab().active_tag_filter.clone();
                 let mut nav_target: Option<PathBuf> = None;
@@ -101,7 +103,7 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                         };
                         paint_gear_icon(ui.painter(), gr.center(), 6.5, gcol);
                         if gresp
-                            .on_hover_text("Ajustes e Preferências (Ctrl+,)")
+                            .on_hover_text(tr(lang, "Ajustes e Preferências (Ctrl+,)", "Settings & Preferences (Ctrl+,)"))
                             .clicked()
                         {
                             open_settings = true;
@@ -120,7 +122,7 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                     .show(ui, |ui| {
                         // Fixados (Workspaces)
                         if !app.config.pinned.is_empty() {
-                            section_header(ui, "Fixados", p);
+                            section_header(ui, tr(lang, "Fixados", "Pinned"), p);
                             for (i, pin_path) in app.config.pinned.iter().enumerate() {
                                 let label = pin_path
                                     .file_name()
@@ -149,14 +151,24 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                         }
 
                         // Favoritos
-                        section_header(ui, "Favoritos", p);
+                        section_header(ui, tr(lang, "Favoritos", "Favorites"), p);
                         let any_tool_open = app.any_tool_open();
                         for fav in &app.favorites {
                             let active = !any_tool_open
                                 && active_tag.is_none()
                                 && current_dir == fav.path;
+                            let fav_lbl = match (lang, fav.glyph) {
+                                (Lang::En, SidebarGlyph::Home) => "Home",
+                                (Lang::En, SidebarGlyph::Desktop) => "Desktop",
+                                (Lang::En, SidebarGlyph::Documents) => "Documents",
+                                (Lang::En, SidebarGlyph::Downloads) => "Downloads",
+                                (Lang::En, SidebarGlyph::Pictures) => "Pictures",
+                                (Lang::En, SidebarGlyph::Music) => "Music",
+                                (Lang::En, SidebarGlyph::Videos) => "Videos",
+                                _ => fav.label.as_str(),
+                            };
                             let (rect, resp) =
-                                sidebar_item(ui, &fav.label, fav.glyph, active, p);
+                                sidebar_item(ui, fav_lbl, fav.glyph, active, p);
                             if is_dragging && resp.hovered() {
                                 draw_drop_ring(ui, rect, p);
                                 if pointer_released {
@@ -168,12 +180,12 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                             }
                         }
 
-                        // Ferramentas (FileOS Tools -> Liberar Espaço + Instalados!)
+                        // Ferramentas (FileOS Tools)
                         ui.add_space(14.0);
-                        section_header(ui, "Ferramentas", p);
+                        section_header(ui, tr(lang, "Ferramentas", "Tools"), p);
                         let (_, sc_resp) = sidebar_item(
                             ui,
-                            "Liberar Espaço",
+                            tr(lang, "Liberar Espaço", "Free Up Space"),
                             SidebarGlyph::Gauge,
                             app.smart_clean_open,
                             p,
@@ -188,7 +200,7 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
 
                         let (inst_rect, inst_resp) = sidebar_item(
                             ui,
-                            "Instalados",
+                            tr(lang, "Instalados", "Installed"),
                             SidebarGlyph::Package,
                             app.installed_open,
                             p,
@@ -221,7 +233,7 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
 
                         let (_, disks_resp) = sidebar_item(
                             ui,
-                            "Discos",
+                            tr(lang, "Discos", "Disks"),
                             SidebarGlyph::Disk,
                             app.disks_open,
                             p,
@@ -236,7 +248,7 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
 
                         let (_, rec_resp) = sidebar_item(
                             ui,
-                            "Recuperação",
+                            tr(lang, "Recuperação", "Recovery"),
                             SidebarGlyph::Restore,
                             app.recovery_open,
                             p,
@@ -253,7 +265,7 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                         ui.add_space(14.0);
                         ui.horizontal(|ui| {
                             ui.label(
-                                RichText::new("Etiquetas")
+                                RichText::new(tr(lang, "Etiquetas", "Tags"))
                                     .size(11.0)
                                     .strong()
                                     .color(p.text_muted),
@@ -264,14 +276,18 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                                     if ui
                                         .add(
                                             egui::Button::new(
-                                                RichText::new("Editar")
+                                                RichText::new(tr(lang, "Editar", "Edit"))
                                                     .size(10.5)
                                                     .color(p.accent),
                                             )
                                             .fill(Color32::TRANSPARENT)
                                             .frame(false),
                                         )
-                                        .on_hover_text("Personalizar nomes, cores e criar etiquetas")
+                                        .on_hover_text(tr(
+                                            lang,
+                                            "Personalizar nomes, cores e criar etiquetas",
+                                            "Customize tag names, colors and create tags",
+                                        ))
                                         .clicked()
                                     {
                                         open_tag_editor = true;
@@ -396,7 +412,11 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                         },
                     );
 
-                    let free_lbl = format!("{} livres", format_size(drive.free_bytes));
+                    let free_lbl = format!(
+                        "{} {}",
+                        format_size(drive.free_bytes),
+                        tr(lang, "livres", "free")
+                    );
                     ui.painter().text(
                         pos2(rect.max.x - 6.0, rect.min.y + 12.0),
                         Align2::RIGHT_CENTER,

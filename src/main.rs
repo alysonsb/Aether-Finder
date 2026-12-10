@@ -5,6 +5,7 @@ mod cleaner;
 mod config;
 mod disks;
 mod fs_engine;
+mod i18n;
 mod icons;
 mod installed;
 mod preview;

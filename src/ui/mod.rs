@@ -14,6 +14,7 @@ use egui::{
 use std::path::PathBuf;
 
 use crate::fs_engine::{delete_to_trash, format_size, FileKind};
+use crate::i18n::tr;
 use crate::icons::{paint_file_icon, paint_fileos_folder_card};
 use crate::state::{ActiveDialog, AetherApp, ClipboardState, PaneLayout};
 use crate::theme::MacPalette;
@@ -367,20 +368,21 @@ fn render_status_bar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) {
                 return;
             }
 
+            let lang = app.lang();
             let cur_dir = app.current_tab().current_dir.clone();
             let item_count = app.current_tab().visible_entries(&app.config).len();
             let sel_count = app.current_tab().selected.len();
             let free_space = app
                 .drive_for_path(&cur_dir)
-                .map(|d| format!("{} disponíveis", format_size(d.free_bytes)))
+                .map(|d| format!("{} {}", format_size(d.free_bytes), tr(lang, "disponíveis", "available")))
                 .unwrap_or_default();
 
             ui.horizontal_centered(|ui| {
                 let mut parts = Vec::new();
                 if sel_count > 1 {
-                    parts.push(format!("{} selecionados", sel_count));
+                    parts.push(format!("{} {}", sel_count, tr(lang, "selecionados", "selected")));
                 }
-                parts.push(format!("{} itens", item_count));
+                parts.push(format!("{} {}", item_count, tr(lang, "itens", "items")));
                 if !free_space.is_empty() {
                     parts.push(free_space);
                 }
@@ -392,9 +394,9 @@ fn render_status_bar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) {
 
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     let hidden_lbl = if app.show_hidden {
-                        "Ocultos: Visíveis (Ctrl+H)"
+                        tr(lang, "Ocultos: Visíveis (Ctrl+H)", "Hidden: Visible (Ctrl+H)")
                     } else {
-                        "Espaço: Quick Look"
+                        tr(lang, "Espaço: Quick Look", "Space: Quick Look")
                     };
                     ui.label(RichText::new(hidden_lbl).size(11.0).color(p.text_muted));
                 });

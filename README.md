@@ -4,96 +4,101 @@
 
 # ✨ Aether Finder
 
-### O explorador de arquivos ultraleve, acelerado por GPU e estilo macOS para Windows — escrito 100% em Rust 🦀
+### A blazing-fast, GPU-accelerated, macOS-inspired file explorer for Windows — written 100% in Rust 🦀
 
-[![Rust](https://img.shields.io/badge/Rust-100%25%20Nativo-orange?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](https://www.microsoft.com/windows)
-[![Performance](https://img.shields.io/badge/GPU-60%2B%20FPS-7c6efa?style=for-the-badge&logo=opengl&logoColor=white)](#)
-[![Size](https://img.shields.io/badge/Binário-~6%20MB%20Standalone-2ecc71?style=for-the-badge)](#)
-[![License](https://img.shields.io/badge/Licença-MIT-blue?style=for-the-badge)](LICENSE)
+**🇺🇸 English** | **[🇧🇷 Português](README.pt-BR.md)**
 
 <br />
 
-[📸 Capturas de Tela](#-capturas-de-tela) •
-[✨ Recursos](#-principais-recursos) •
-[⚡ Comparativo](#-aether-finder-vs-windows-explorer) •
-[⬇️ Instalação](#️-instalação) •
-[⌨️ Atalhos](#️-atalhos-de-teclado) •
-[🛠️ Compilar](#️-como-compilar-do-código-fonte)
+[![Rust](https://img.shields.io/badge/Rust-100%25%20Native-orange?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](https://www.microsoft.com/windows)
+[![Performance](https://img.shields.io/badge/GPU-60%2B%20FPS-7c6efa?style=for-the-badge&logo=opengl&logoColor=white)](#)
+[![Size](https://img.shields.io/badge/Binary-~6%20MB%20Standalone-2ecc71?style=for-the-badge)](#)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+
+<br />
+
+[📸 Screenshots](#-screenshots) •
+[✨ Features](#-key-features) •
+[⚡ Comparison](#-aether-finder-vs-windows-explorer) •
+[⬇️ Installation](#️-installation) •
+[⌨️ Shortcuts](#️-keyboard-shortcuts) •
+[🛠️ Build](#️-build-from-source)
 
 </div>
 
 ---
 
-## 📸 Capturas de Tela
+## 📸 Screenshots
 
 <div align="center">
 
-### 🗂️ Explorador em Grade 3D — Barra Lateral Flutuante, Multi-Painéis & Cor Predominante
-<img src="assets/screenshots/explorer-grid.jpg" alt="Aether Finder — Explorador em Grade 3D" width="100%" />
+### 🗂️ 3D Folder Grid View — Floating Sidebar, Multi-Pane Layouts & Custom Accent Colors
+<img src="assets/screenshots/explorer-grid.jpg" alt="Aether Finder — 3D Folder Grid View" width="100%" />
 
 <br /><br />
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <b>🧹 Limpeza Inteligente + Mapa Expansível de C:</b><br /><br />
-      <img src="assets/screenshots/smart-clean.jpg" alt="Limpeza Inteligente" width="100%" />
+      <b>🧹 Smart Clean + Expandable C: Storage Breakdown</b><br /><br />
+      <img src="assets/screenshots/smart-clean.jpg" alt="Smart Clean" width="100%" />
     </td>
     <td align="center" width="50%">
-      <b>📦 Pacotes e Apps Instalados (Windows, WinGet, pip, Cargo, npm)</b><br /><br />
-      <img src="assets/screenshots/installed.jpg" alt="Pacotes e Apps Instalados" width="100%" />
+      <b>📦 Installed Apps & Packages (Windows, WinGet, pip, Cargo, npm)</b><br /><br />
+      <img src="assets/screenshots/installed.jpg" alt="Installed Packages" width="100%" />
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <b>💾 Utilitário de Disco (DiskPart, ISO & VHDX)</b><br /><br />
-      <img src="assets/screenshots/disk-utility.png" alt="Utilitário de Disco" width="100%" />
+      <b>💾 Disk Utility (DiskPart, ISO Mount & VHDX Creator)</b><br /><br />
+      <img src="assets/screenshots/disk-utility.png" alt="Disk Utility" width="100%" />
     </td>
     <td align="center" width="50%">
-      <b>♻️ Recuperar Arquivos Apagados (Lixeira + Varredura Profunda)</b><br /><br />
-      <img src="assets/screenshots/recovery.png" alt="Recuperar Arquivos Apagados" width="100%" />
+      <b>♻️ File Recovery (Recycle Bin Restore + Deep Scan)</b><br /><br />
+      <img src="assets/screenshots/recovery.png" alt="File Recovery" width="100%" />
     </td>
   </tr>
 </table>
 
 <br />
 
-### ⚙️ Ajustes — Tema, 8 Cores Predominantes, Etiquetas & Integração com o Windows
-<img src="assets/screenshots/settings.png" alt="Painel de Ajustes do Aether Finder" width="420" />
+### ⚙️ Settings — Auto OS Language, Themes, 8 Accent Colors, Tags & Windows Integration
+<img src="assets/screenshots/settings.png" alt="Aether Finder Settings" width="420" />
 
 </div>
 
 ---
 
-## ✨ Principais Recursos
+## ✨ Key Features
 
 <table>
   <tr>
     <td width="50%" valign="top">
 
-### 🚀 Navegação & Multitarefas
-- 🗂️ **3 Modos de Exibição:** **Grade** (pastas 3D + prévia de arquivos), **Lista** moderna e **Colunas de Miller** redimensionáveis.
-- 🪟 **Layouts Multi-Painéis:** abra **1, 2, 3 (Principal + 2 Empilhados)** ou **4 painéis (2×2)** ao mesmo tempo com divisórias arrastáveis, `Tab` para alternar foco e `F5`/`F6` para copiar/mover entre painéis.
-- 📑 **Abas Múltiplas** (`Ctrl+T` / `Ctrl+W`) e busca instantânea + busca recursiva em segundo plano (`Ctrl+F`).
-- 👁️ **Quick Look (`Espaço`):** pré-visualize imagens (com zoom contínuo via `Ctrl+Scroll`) e código-fonte com destaque de sintaxe sem abrir outro app.
-- 🖱️ **Drag & Drop Real:** arraste a própria pasta 3D entre painéis, abas ou favoritos (`Ctrl+Arrastar` para copiar).
-- 📦 **7-Zip Integrado:** clique com o botão direito para *Extrair aqui*, *Extrair para `<pasta>/`*, *Abrir no 7-Zip* ou *Compactar em `.zip` / `.7z`* (com fallback automático para o `tar.exe` nativo).
+### 🚀 Navigation & Multitasking
+- 🗂️ **3 View Modes:** **Grid** (3D folders + file preview cards), modern **List** with clickable column sorting, and resizable **Miller Columns**.
+- 🪟 **Multi-Pane Layouts:** open **1, 2, 3 (Master + 2 Stacked)**, or **4 panes (2×2)** in one window with draggable dividers, `Tab` focus switching, and `F5`/`F6` quick Copy/Move between panes.
+- 📑 **Multi-Tab Browsing** (`Ctrl+T` / `Ctrl+W`) plus instant filtering & recursive background search (`Ctrl+F`).
+- 👁️ **Quick Look (`Space`):** instant preview for images (smooth continuous `Ctrl+Scroll` zoom) and syntax-highlighted source code.
+- 🖱️ **Real Drag & Drop:** lift and drag the actual 3D folder across panes, tabs, or sidebar favorites (`Ctrl+Drag` to copy).
+- 📦 **Built-in 7-Zip Menu:** right-click to *Extract here*, *Extract to `<folder>/`*, *Open in 7-Zip*, or *Compress to `.zip` / `.7z`* asynchronously (with automatic fallback to built-in Windows `tar.exe`).
 
     </td>
     <td width="50%" valign="top">
 
-### 🎨 Visual & Personalização
-- 🌗 **Modo Escuro & Claro** com cantos arredondados nativos (Win32) e barra lateral flutuante.
-- 🎨 **8 Cores Predominantes:** *Violeta, Azul, Ciano, Verde, Laranja, Rosa, Vermelho e Grafite* — adapta pastas 3D, botões, seleções e barras ao vivo.
-- 🏷️ **Etiquetas Personalizáveis (Tags):** renomeie, troque cores, crie novas etiquetas ilimitadas e filtre arquivos por tag.
-- ⚙️ **Ajustes Inteligentes (`Ctrl+,`):** arquivos ocultos (`Ctrl+H`), extensões de arquivos, pastas sempre primeiro e integração/restauração do Explorer em 1 clique.
+### 🎨 Design & Personalization
+- 🌍 **Auto OS Language:** automatically detects your Windows language (**English** or **Português**), with live switching in Settings.
+- 🌗 **Dark & Light Themes** with true Win32 rounded window corners and floating glass-card sidebar.
+- 🎨 **8 Accent Colors:** *Violet, Blue, Cyan, Green, Orange, Pink, Red, and Graphite* — dynamically updates 3D folders, pills, toggles, and progress bars live.
+- 🏷️ **Customizable Color Tags:** rename, recolor, create unlimited custom tags, and filter files by tag.
+- ⚙️ **Persistent Settings (`Ctrl+,`):** hidden files (`Ctrl+H`), file extensions, folders-first sorting, default view, and 1-click Windows Explorer restore.
 
-### 🛠️ Ferramentas Integradas
-- 🧹 **Liberar Espaço:** limpa temporários, caches de dev (`npm`, `pip`, `Cargo`, `Gradle`, `NuGet`), instaladores e mostra um **mapa expansível de uso do disco `C:`** com botão *Abrir Pasta*.
-- 📦 **Instalados:** lista programas do Windows + `WinGet`, `npm`, `pip` e `Cargo` com barra segmentada, ordenação por peso/data/A–Z e acesso direto à pasta instalada.
-- 💾 **Discos (Utilitário de Disco):** gerencia discos e pendrives, formatação e limpeza **DiskPart** segura para externos (nunca toca em `C:`), montar `.iso`/`.img`/`.vhdx`, criar disco virtual `.vhdx`, reparar e ejetar.
-- ♻️ **Recuperação:** restaura arquivos da Lixeira (`$I`/`$R`) para o local original com 1 clique + integração com **Windows File Recovery (`winfr`)**.
+### 🛠️ Built-in Power Tools
+- 🧹 **Free Up Space (Smart Clean):** scans temp files, dev caches (`npm`, `pip`, `Cargo`, `Gradle`, `NuGet`), installers, and large files — plus an **expandable `C:` storage breakdown** with 1-click *Open Folder*.
+- 📦 **Installed:** unified inventory of Windows Registry apps + `WinGet`, `npm`, `pip`, and `Cargo` packages with segmented storage bar, sorting, and direct folder access.
+- 💾 **Disk Utility:** inspect internal & external drives, 1-click safe **DiskPart** formatting for USB/external drives (strictly blocks system drive `C:`), mount `.iso`/`.img`/`.vhdx`, create `.vhdx` virtual disks, repair, and safely eject.
+- ♻️ **File Recovery:** parses `$Recycle.Bin` (`$I`/`$R`) metadata for 1-click restore to original path + Microsoft **Windows File Recovery (`winfr`)** deep scan integration.
 
     </td>
   </tr>
@@ -103,112 +108,113 @@
 
 ## ⚡ Aether Finder vs Windows Explorer
 
-| Recurso | ✨ Aether Finder | 📁 Windows Explorer |
+| Feature | ✨ Aether Finder | 📁 Windows Explorer |
 | --- | :---: | :---: |
-| Renderização GPU nativa (Rust + OpenGL) | ✅ | ❌ |
-| Multi-Painéis (2, 3 e 4 pastas simultâneas) | ✅ | ❌ |
-| Colunas de Miller estilo macOS | ✅ | ❌ |
-| Quick Look (`Espaço`) com zoom e código | ✅ | ❌ |
-| Etiquetas coloridas personalizáveis | ✅ | ❌ |
-| 8 Cores predominantes nas pastas 3D | ✅ | ❌ |
-| Limpeza Inteligente + Mapa de uso de `C:` | ✅ | ❌ |
-| Lista de Apps & Pacotes (`WinGet`/`npm`/`pip`/`Cargo`) | ✅ | ❌ |
-| Utilitário de Disco (DiskPart + ISO + VHDX) | ✅ | ❌ |
-| Recuperação rápida de arquivos apagados | ✅ | ❌ |
-| 7-Zip integrado no menu de contexto | ✅ | ⚠️ Parcial |
+| Native GPU rendering (Rust + OpenGL) | ✅ | ❌ |
+| Multi-Pane Split Layouts (2, 3 & 4 folders) | ✅ | ❌ |
+| macOS-style Miller Columns | ✅ | ❌ |
+| Quick Look (`Space`) with zoom & syntax highlighting | ✅ | ❌ |
+| Customizable Color Tags | ✅ | ❌ |
+| 8 Live Accent Colors for 3D Folders & UI | ✅ | ❌ |
+| Smart Clean + Expandable `C:` Storage Map | ✅ | ❌ |
+| Installed Apps & Dev Packages (`WinGet`/`npm`/`pip`/`Cargo`) | ✅ | ❌ |
+| Disk Utility (DiskPart + ISO Mount + VHDX) | ✅ | ❌ |
+| Deleted File Recovery | ✅ | ❌ |
+| Built-in 7-Zip Context Menu | ✅ | ⚠️ Partial |
 
 ---
 
-## ⬇️ Instalação
+## ⬇️ Installation
 
-1. Baixe o instalador **`AetherFinder-Setup.exe`** na aba **[Releases](../../releases)**.
-2. Execute o instalador e escolha:
-   - 👤 **Apenas para o usuário atual** *(sem precisar de Admin)* ou 👥 **Todos os usuários** *(solicita Administrador)*;
-   - 📁 A pasta de instalação desejada;
-   - ☑️ *(Opcional)* Definir o **Aether Finder** como gerenciador padrão ao abrir pastas.
-3. Quer voltar ao Explorador do Windows padrão a qualquer momento? Abra **⚙️ Ajustes (`Ctrl+,`) → Restaurar Explorer Padrão** ou desinstale normalmente pelo Windows.
+1. Download **`AetherFinder-Setup.exe`** from the **[Releases](../../releases)** tab.
+2. Run the installer and choose:
+   - 👤 **Current user only** *(no Admin required)* or 👥 **All users** *(requests Administrator)*;
+   - 📁 Your preferred installation folder;
+   - ☑️ *(Optional)* Set **Aether Finder** as the default handler when opening folders.
+3. Want to switch back to Windows Explorer anytime? Open **⚙️ Settings (`Ctrl+,`) → Restore Windows Explorer** or uninstall normally from Windows Settings.
 
-> **🛡️ Nota sobre Antivírus:** por ser um projeto open-source independente sem certificado comercial de assinatura de código (*Code Signing*), alguns antivírus podem exibir um aviso preventivo na primeira execução. Todo o código é aberto e auditável — você também pode compilar diretamente do código-fonte abaixo.
+> **🛡️ Antivirus Note:** As an independent open-source project without a paid commercial EV Code Signing certificate, some antivirus suites may show a preventive warning on first run. All source code is open and auditable — you can also build it yourself from source below.
 
 ---
 
-## ⌨️ Atalhos de Teclado
+## ⌨️ Keyboard Shortcuts
 
-| Atalho | Ação |
+| Shortcut | Action |
 | :---: | --- |
-| `Espaço` | 👁️ Quick Look (pré-visualização rápida) |
-| `Ctrl + T` / `Ctrl + W` | 📑 Nova aba / Fechar aba |
-| `Ctrl + F` | 🔍 Focar na busca |
-| `Ctrl + L` | 🧭 Digitar caminho manualmente |
-| `Ctrl + H` | 👻 Mostrar/ocultar pastas e arquivos ocultos |
-| `Ctrl + Shift + N` | 📁 Criar nova pasta |
-| `Ctrl + ,` | ⚙️ Abrir Ajustes |
-| `F2` | ✏️ Renomear item selecionado |
-| `Tab` | 🪟 Alternar painel ativo (modo Multi-Painéis) |
-| `F5` / `F6` | 📋 Copiar / Mover para o próximo painel (Multi-Painéis) |
-| `Alt + ←` / `Alt + →` | ◀️ Voltar / ▶️ Avançar no histórico |
-| `Ctrl + Alt + E` | ⚡ Abrir o Aether Finder (via atalho instalado) |
+| `Space` | 👁️ Quick Look (instant preview) |
+| `Ctrl + T` / `Ctrl + W` | 📑 New tab / Close tab |
+| `Ctrl + F` | 🔍 Focus search |
+| `Ctrl + L` | 🧭 Type folder path directly |
+| `Ctrl + H` | 👻 Toggle hidden files & folders |
+| `Ctrl + Shift + N` | 📁 Create new folder |
+| `Ctrl + ,` | ⚙️ Open Settings |
+| `F2` | ✏️ Rename selected item |
+| `Tab` | 🪟 Switch active pane (Multi-Pane mode) |
+| `F5` / `F6` | 📋 Copy / Move to next pane (Multi-Pane mode) |
+| `Alt + ←` / `Alt + →` | ◀️ Back / ▶️ Forward in history |
+| `Ctrl + Alt + E` | ⚡ Launch Aether Finder (via installed shortcut) |
 
 ---
 
-## 🛠️ Como Compilar do Código-Fonte
+## 🛠️ Build from Source
 
-### Pré-requisitos
-- **Windows 10 ou 11 (x64)**
-- **Rust** (`rustup` com toolchain `stable-x86_64-pc-windows-gnu` ou `msvc`)
-- *(Opcional)* **Inno Setup 6** para gerar o instalador `.exe`
+### Prerequisites
+- **Windows 10 or 11 (x64)**
+- **Rust** (`rustup` with `stable-x86_64-pc-windows-gnu` or `msvc` toolchain)
+- *(Optional)* **Inno Setup 6** to package the Windows installer
 
 ```powershell
-# 1. Compilar o executável standalone (~6 MB)
+# 1. Build standalone release binary (~6 MB)
 cargo build --release --bin aether-finder
 
-# Saída: target\release\aether-finder.exe
+# Output: target\release\aether-finder.exe
 ```
 
 ```powershell
-# 2. (Opcional) Gerar o instalador AetherFinder-Setup.exe
+# 2. (Optional) Build AetherFinder-Setup.exe installer
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\AetherFinder.iss
 
-# Saída: dist\AetherFinder-Setup.exe
+# Output: dist\AetherFinder-Setup.exe
 ```
 
 ---
 
-## 🧩 Arquitetura do Projeto
+## 🧩 Project Architecture
 
 ```text
 aether-finder/
 ├── assets/
-│   ├── aether.ico           # Ícone multi-resolução (16/32/48/256px)
-│   ├── aether-logo.png      # Logo para o README
-│   └── screenshots/         # Capturas de tela do app
+│   ├── aether.ico           # Multi-resolution icon (16/32/48/256px)
+│   ├── aether-logo.png      # README hero logo
+│   └── screenshots/         # Full-window app screenshots
 ├── installer/
-│   └── AetherFinder.iss     # Script do instalador Inno Setup 6
+│   └── AetherFinder.iss     # Inno Setup 6 installer script (EN + PT-BR)
 └── src/
-    ├── main.rs              # Entrada e configuração da janela GPU
-    ├── state.rs             # Estado global, abas, painéis e histórico
-    ├── config.rs            # Persistência JSON (%APPDATA%\aether-finder\config.json)
-    ├── theme.rs             # Temas Dark/Light + cor predominante dinâmica
-    ├── fs_engine.rs         # Leitura, ordenação, busca recursiva e cópia assíncrona
-    ├── watcher.rs           # Atualização automática em tempo real
-    ├── preview.rs           # Miniaturas assíncronas e Quick Look
-    ├── icons.rs             # Ícones vetoriais e pastas 3D
-    ├── archive.rs           # Integração 7-Zip + fallback tar.exe
-    ├── cleaner.rs           # Limpeza Inteligente + mapa de uso de C:
-    ├── installed.rs         # Scanner Windows / WinGet / npm / pip / Cargo
-    ├── disks.rs             # Utilitário de Disco (DiskPart, ISO, VHDX)
-    ├── recovery.rs          # Recuperação da Lixeira ($I/$R) + winfr
-    ├── win_native.rs        # Win32 DWM, cantos arredondados e Registro
-    └── ui/                  # Interface gráfica modular (views, sidebar, modais e ferramentas)
+    ├── main.rs              # Entrypoint & GPU window setup
+    ├── i18n.rs              # Auto Windows locale detection (EN / PT-BR)
+    ├── state.rs             # Global state, tabs, multi-panes & history
+    ├── config.rs            # JSON persistence (%APPDATA%\aether-finder\config.json)
+    ├── theme.rs             # Dark/Light palettes + dynamic accent colors
+    ├── fs_engine.rs         # Directory listing, sorting, recursive search & async copy
+    ├── watcher.rs           # Real-time directory watcher
+    ├── preview.rs           # Async thumbnail cache & Quick Look loader
+    ├── icons.rs             # Vector icons & 3D folders
+    ├── archive.rs           # 7-Zip integration + native tar.exe fallback
+    ├── cleaner.rs           # Smart Clean scanner & C: storage breakdown
+    ├── installed.rs         # Windows Registry / WinGet / npm / pip / Cargo scanner
+    ├── disks.rs             # Disk Utility (DiskPart, ISO, VHDX)
+    ├── recovery.rs          # Recycle Bin ($I/$R) parser & winfr deep scan
+    ├── win_native.rs        # Win32 DWM, rounded corners & Registry helpers
+    └── ui/                  # Modular UI (views, sidebar, titlebar, modals & tools)
 ```
 
 ---
 
-## 📄 Licença
+## 📄 License
 
-Este projeto é distribuído sob a licença **[MIT](LICENSE)**. Sinta-se à vontade para usar, modificar, contribuir e compartilhar!
+Distributed under the **[MIT License](LICENSE)**. Feel free to use, fork, contribute, and share!
 
 <div align="center">
   <br />
-  <sub>Feito com 🦀 Rust e ❤️ para deixar o Windows mais rápido e bonito.</sub>
+  <sub>Built with 🦀 Rust and ❤️ to make Windows faster and cleaner.</sub>
 </div>

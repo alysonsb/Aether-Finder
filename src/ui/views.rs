@@ -10,6 +10,7 @@ use crate::archive::{
 };
 use crate::config::TagDef;
 use crate::fs_engine::{delete_to_trash, format_size, format_time, FileEntry, FileKind, SortField};
+use crate::i18n::tr;
 use crate::icons::{
     paint_file_card_preview, paint_file_icon, paint_fileos_folder_card, paint_mini_ext_badge,
 };
@@ -1149,10 +1150,11 @@ fn render_grid_view(
             // SECTION 1: Pastas (3D Violet-Glass macOS Folders)
             // =================================================================
             if !folders.is_empty() {
+                let lang = app.lang();
                 ui.horizontal(|ui| {
                     ui.add_space(16.0);
                     ui.label(
-                        RichText::new("Pastas")
+                        RichText::new(tr(lang, "Pastas", "Folders"))
                             .strong()
                             .size(13.0)
                             .color(p.text_primary),
@@ -1293,10 +1295,11 @@ fn render_grid_view(
             // SECTION 2: Arquivos (Rich FileOS Preview Cards!)
             // =================================================================
             if !files.is_empty() {
+                let lang = app.lang();
                 ui.horizontal(|ui| {
                     ui.add_space(16.0);
                     ui.label(
-                        RichText::new("Arquivos")
+                        RichText::new(tr(lang, "Arquivos", "Files"))
                             .strong()
                             .size(13.0)
                             .color(p.text_primary),

@@ -111,11 +111,17 @@ fn default_accent_rgb() -> [u8; 3] {
     [124, 110, 250]
 }
 
+fn default_auto() -> String {
+    "auto".to_string()
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AppConfig {
     pub dark_mode: bool,
     #[serde(default = "default_accent_rgb")]
     pub accent_rgb: [u8; 3],
+    #[serde(default = "default_auto")]
+    pub language: String,
     pub show_hidden: bool,
     #[serde(default = "default_true")]
     pub show_extensions: bool,
@@ -138,6 +144,7 @@ impl Default for AppConfig {
         Self {
             dark_mode: true,
             accent_rgb: default_accent_rgb(),
+            language: default_auto(),
             show_hidden: false,
             show_extensions: true,
             folders_first: true,
@@ -185,6 +192,14 @@ impl AppConfig {
         if let Ok(json) = serde_json::to_string_pretty(self) {
             let _ = fs::write(path, json);
         }
+    }
+
+    pub fn lang_pref(&self) -> crate::i18n::LangPref {
+        crate::i18n::LangPref::from_str(&self.language)
+    }
+
+    pub fn lang(&self) -> crate::i18n::Lang {
+        self.lang_pref().resolve()
     }
 
     pub fn theme_mode(&self) -> ThemeMode {

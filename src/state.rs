@@ -600,6 +600,10 @@ impl AetherApp {
         }
     }
 
+    pub fn lang(&self) -> crate::i18n::Lang {
+        self.config.lang()
+    }
+
     pub fn any_tool_open(&self) -> bool {
         self.smart_clean_open || self.installed_open || self.disks_open || self.recovery_open
     }

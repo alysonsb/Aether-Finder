@@ -6,6 +6,7 @@ use std::path::PathBuf;
 
 use crate::config::{ACCENT_SWATCHES, TAG_COLOR_SWATCHES};
 use crate::fs_engine::{create_folder, format_size, format_time, rename_item, FileKind};
+use crate::i18n::{tr, LangPref};
 use crate::icons::paint_file_icon;
 use crate::preview::PreviewContent;
 use crate::state::{ActiveDialog, AetherApp, ViewMode};
@@ -460,20 +461,21 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
             }
         }
         ActiveDialog::Settings => {
+            let lang = app.lang();
             let mut close = false;
             let mut open_tags = false;
             let mut set_default_req = false;
             let mut restore_explorer_req = false;
 
-            Window::new("Ajustes")
+            Window::new(tr(lang, "Ajustes", "Settings"))
                 .collapsible(false)
                 .resizable(false)
                 .anchor(Align2::CENTER_CENTER, vec2(0.0, 0.0))
-                .fixed_size(vec2(430.0, 535.0))
+                .fixed_size(vec2(435.0, 585.0))
                 .show(ctx, |ui| {
-                    // Section 1: Aparência
+                    // Section 1: Aparência / Appearance
                     ui.label(
-                        RichText::new("APARÊNCIA")
+                        RichText::new(tr(lang, "APARÊNCIA", "APPEARANCE"))
                             .size(10.5)
                             .strong()
                             .color(p.text_muted),
@@ -486,10 +488,55 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                         .inner_margin(Margin::symmetric(14, 10))
                         .stroke(Stroke::new(1.0_f32, p.border_subtle))
                         .show(ui, |ui| {
+                            // Idioma / Language (Auto detects Windows OS locale!)
+                            ui.horizontal(|ui| {
+                                ui.label(
+                                    RichText::new(tr(lang, "Idioma", "Language"))
+                                        .size(13.0)
+                                        .color(p.text_primary),
+                                );
+                                ui.with_layout(
+                                    egui::Layout::right_to_left(egui::Align::Center),
+                                    |ui| {
+                                        let cur_lp = app.config.lang_pref();
+                                        for (lp, lbl) in [
+                                            (LangPref::En, "English"),
+                                            (LangPref::Pt, "Português"),
+                                            (LangPref::Auto, "Auto"),
+                                        ] {
+                                            let sel = cur_lp == lp;
+                                            if ui
+                                                .add(
+                                                    Button::new(
+                                                        RichText::new(lbl).size(11.5).color(
+                                                            if sel {
+                                                                Color32::WHITE
+                                                            } else {
+                                                                p.text_secondary
+                                                            },
+                                                        ),
+                                                    )
+                                                    .fill(if sel { p.accent } else { p.bg_input })
+                                                    .corner_radius(CornerRadius::same(8)),
+                                                )
+                                                .clicked()
+                                            {
+                                                app.config.language = lp.as_str().to_string();
+                                                app.config.save();
+                                            }
+                                        }
+                                    },
+                                );
+                            });
+
+                            ui.add_space(8.0);
+                            ui.separator();
+                            ui.add_space(8.0);
+
                             // Tema Escuro / Claro
                             ui.horizontal(|ui| {
                                 ui.label(
-                                    RichText::new("Tema da interface")
+                                    RichText::new(tr(lang, "Tema da interface", "Interface theme"))
                                         .size(13.0)
                                         .color(p.text_primary),
                                 );
@@ -498,8 +545,8 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                                     |ui| {
                                         let mut new_theme: Option<ThemeMode> = None;
                                         for (mode, lbl) in [
-                                            (ThemeMode::Light, "Claro"),
-                                            (ThemeMode::Dark, "Escuro"),
+                                            (ThemeMode::Light, tr(lang, "Claro", "Light")),
+                                            (ThemeMode::Dark, tr(lang, "Escuro", "Dark")),
                                         ] {
                                             let sel = app.theme == mode;
                                             if ui
@@ -546,7 +593,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                             // Cor predominante (Accent Color)
                             ui.horizontal(|ui| {
                                 ui.label(
-                                    RichText::new("Cor predominante")
+                                    RichText::new(tr(lang, "Cor predominante", "Accent color"))
                                         .size(13.0)
                                         .color(p.text_primary),
                                 );
@@ -593,7 +640,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                             // Visualização padrão
                             ui.horizontal(|ui| {
                                 ui.label(
-                                    RichText::new("Visualização padrão")
+                                    RichText::new(tr(lang, "Visualização padrão", "Default view"))
                                         .size(13.0)
                                         .color(p.text_primary),
                                 );
@@ -602,9 +649,9 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                                     |ui| {
                                         let cur_def = app.config.view_mode();
                                         for (vm, lbl) in [
-                                            (ViewMode::Columns, "Colunas"),
-                                            (ViewMode::Grid, "Grade"),
-                                            (ViewMode::List, "Lista"),
+                                            (ViewMode::Columns, tr(lang, "Colunas", "Columns")),
+                                            (ViewMode::Grid, tr(lang, "Grade", "Grid")),
+                                            (ViewMode::List, tr(lang, "Lista", "List")),
                                         ] {
                                             let sel = cur_def == vm;
                                             if ui
@@ -637,7 +684,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
 
                     // Section 2: Arquivos e Pastas
                     ui.label(
-                        RichText::new("ARQUIVOS E PASTAS")
+                        RichText::new(tr(lang, "ARQUIVOS E PASTAS", "FILES & FOLDERS"))
                             .size(10.5)
                             .strong()
                             .color(p.text_muted),
@@ -652,8 +699,8 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                         .show(ui, |ui| {
                             if settings_toggle_row(
                                 ui,
-                                "Mostrar pastas e arquivos ocultos",
-                                "Atalho rápido: Ctrl+H",
+                                tr(lang, "Mostrar pastas e arquivos ocultos", "Show hidden files & folders"),
+                                tr(lang, "Atalho rápido: Ctrl+H", "Quick shortcut: Ctrl+H"),
                                 app.show_hidden,
                                 p,
                             ) {
@@ -669,8 +716,8 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
 
                             if settings_toggle_row(
                                 ui,
-                                "Mostrar extensões de arquivos",
-                                "Exibe .pdf, .png, .exe ao lado do nome",
+                                tr(lang, "Mostrar extensões de arquivos", "Show file extensions"),
+                                tr(lang, "Exibe .pdf, .png, .exe ao lado do nome", "Shows .pdf, .png, .exe next to file names"),
                                 app.config.show_extensions,
                                 p,
                             ) {
@@ -684,8 +731,8 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
 
                             if settings_toggle_row(
                                 ui,
-                                "Pastas sempre primeiro",
-                                "Mantém pastas no topo antes dos arquivos",
+                                tr(lang, "Pastas sempre primeiro", "Keep folders on top"),
+                                tr(lang, "Mantém pastas no topo antes dos arquivos", "Shows folders before files when sorting"),
                                 app.config.folders_first,
                                 p,
                             ) {
@@ -699,7 +746,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
 
                     // Section 3: Integração com o Windows (Padrão + Restaurar Explorer)
                     ui.label(
-                        RichText::new("INTEGRAÇÃO COM O WINDOWS")
+                        RichText::new(tr(lang, "INTEGRAÇÃO COM O WINDOWS", "WINDOWS INTEGRATION"))
                             .size(10.5)
                             .strong()
                             .color(p.text_muted),
@@ -713,9 +760,11 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                         .stroke(Stroke::new(1.0_f32, p.border_subtle))
                         .show(ui, |ui| {
                             ui.label(
-                                RichText::new(
+                                RichText::new(tr(
+                                    lang,
                                     "Defina o Aether como gerenciador padrão ao abrir pastas (atalho nativo Ctrl+Alt+E) ou restaure o Windows Explorer.",
-                                )
+                                    "Set Aether as your default folder handler (native shortcut Ctrl+Alt+E) or restore Windows Explorer.",
+                                ))
                                 .size(11.0)
                                 .color(p.text_muted),
                             );
@@ -725,7 +774,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                                 if ui
                                     .add(
                                         Button::new(
-                                            RichText::new("Definir como Padrão")
+                                            RichText::new(tr(lang, "Definir como Padrão", "Set as Default"))
                                                 .size(11.5)
                                                 .color(p.text_primary),
                                         )
@@ -741,7 +790,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                                 if ui
                                     .add(
                                         Button::new(
-                                            RichText::new("Restaurar Explorer Padrão")
+                                            RichText::new(tr(lang, "Restaurar Explorer Padrão", "Restore Windows Explorer"))
                                                 .size(11.5)
                                                 .color(p.danger),
                                         )
@@ -752,9 +801,11 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                                         ))
                                         .corner_radius(CornerRadius::same(8)),
                                     )
-                                    .on_hover_text(
-                                        "Remove do Registro e devolve o atalho Win+E para o Windows Explorer",
-                                    )
+                                    .on_hover_text(tr(
+                                        lang,
+                                        "Remove do Registro e devolve o padrão para o Windows Explorer",
+                                        "Removes Registry keys and restores default Windows Explorer",
+                                    ))
                                     .clicked()
                                 {
                                     restore_explorer_req = true;
@@ -769,7 +820,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                         if ui
                             .add(
                                 Button::new(
-                                    RichText::new("Personalizar Etiquetas...")
+                                    RichText::new(tr(lang, "Personalizar Etiquetas...", "Customize Tags..."))
                                         .size(12.0)
                                         .color(p.text_primary),
                                 )
@@ -786,7 +837,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                             if ui
                                 .add(
                                     Button::new(
-                                        RichText::new("Concluir")
+                                        RichText::new(tr(lang, "Concluir", "Done"))
                                             .strong()
                                             .color(p.text_on_accent),
                                     )

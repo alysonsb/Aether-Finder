@@ -5,6 +5,7 @@ use egui::{
 use std::path::PathBuf;
 
 use crate::fs_engine::SortField;
+use crate::i18n::tr;
 use crate::state::{ActiveDialog, AetherApp, PaneLayout, ViewMode};
 use crate::theme::MacPalette;
 
@@ -70,31 +71,32 @@ pub fn render_unified_header(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
 
                 ui.add_space(10.0);
 
+                let lang = app.lang();
                 // 2. Current Folder Title (or Tool Name when a tool is open!)
                 if app.smart_clean_open {
                     ui.label(
-                        RichText::new("Limpeza Inteligente")
+                        RichText::new(tr(lang, "Limpeza Inteligente", "Smart Clean"))
                             .strong()
                             .size(14.5)
                             .color(p.text_primary),
                     );
                 } else if app.installed_open {
                     ui.label(
-                        RichText::new("Pacotes e Apps Instalados")
+                        RichText::new(tr(lang, "Pacotes e Apps Instalados", "Installed Packages"))
                             .strong()
                             .size(14.5)
                             .color(p.text_primary),
                     );
                 } else if app.disks_open {
                     ui.label(
-                        RichText::new("Utilitário de Disco")
+                        RichText::new(tr(lang, "Utilitário de Disco", "Disk Utility"))
                             .strong()
                             .size(14.5)
                             .color(p.text_primary),
                     );
                 } else if app.recovery_open {
                     ui.label(
-                        RichText::new("Recuperar Arquivos Apagados")
+                        RichText::new(tr(lang, "Recuperar Arquivos Apagados", "File Recovery"))
                             .strong()
                             .size(14.5)
                             .color(p.text_primary),
@@ -163,9 +165,9 @@ pub fn render_unified_header(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                                     .desired_width(150.0)
                                     .frame(false)
                                     .hint_text(if is_searching {
-                                        "Buscando..."
+                                        tr(lang, "Buscando...", "Searching...")
                                     } else {
-                                        "Filtrar esta pasta"
+                                        tr(lang, "Filtrar esta pasta", "Filter this folder")
                                     });
                                 let resp = ui.add(te);
                                 if should_focus {
@@ -202,7 +204,14 @@ pub fn render_unified_header(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                         draw_sort_switcher(app, ui, p);
 
                         // New folder pill (exact same Frame geometry -> 100% aligned!)
-                        if toolbar_btn(ui, "+ Pasta", false, "Nova Pasta (Ctrl+Shift+N)", 66.0, p)
+                        if toolbar_btn(
+                            ui,
+                            tr(lang, "+ Pasta", "+ Folder"),
+                            false,
+                            tr(lang, "Nova Pasta (Ctrl+Shift+N)", "New Folder (Ctrl+Shift+N)"),
+                            68.0,
+                            p,
+                        )
                             .clicked()
                         {
                             let parent = app.current_tab().active_folder_for_actions();
@@ -386,7 +395,11 @@ pub fn render_unified_header(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                             if ui
                                 .add(
                                     Button::new(
-                                        RichText::new("Ctrl+L para digitar caminho")
+                                        RichText::new(tr(
+                                            app.lang(),
+                                            "Ctrl+L para digitar caminho",
+                                            "Ctrl+L to type path",
+                                        ))
                                             .size(11.0)
                                             .color(p.text_muted),
                                     )
@@ -495,10 +508,11 @@ fn draw_sort_switcher(app: &mut AetherApp, ui: &mut Ui, p: &MacPalette) {
         .show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 2.0;
+                let lang = app.lang();
                 for (field, label) in [
-                    (SortField::Modified, "Data"),
-                    (SortField::Kind, "Tipo"),
-                    (SortField::Name, "Nome"),
+                    (SortField::Modified, tr(lang, "Data", "Date")),
+                    (SortField::Kind, tr(lang, "Tipo", "Kind")),
+                    (SortField::Name, tr(lang, "Nome", "Name")),
                 ] {
                     let sel = current == field;
                     let fill = if sel { p.bg_card } else { Color32::TRANSPARENT };
