@@ -327,10 +327,23 @@ pub fn render_sidebar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                                 4.5,
                                 tag.color(),
                             );
+                            let tag_display = if lang == Lang::En {
+                                match tag.label.as_str() {
+                                    "Importante" => "Important",
+                                    "Trabalho" => "Work",
+                                    "Revisar" => "Review",
+                                    "Pessoal" => "Personal",
+                                    "Projeto" => "Project",
+                                    "Ideia" => "Idea",
+                                    other => other,
+                                }
+                            } else {
+                                tag.label.as_str()
+                            };
                             ui.painter().text(
                                 rect.min + vec2(27.0, rect.height() * 0.5),
                                 Align2::LEFT_CENTER,
-                                &tag.label,
+                                tag_display,
                                 FontId::proportional(12.5),
                                 if active {
                                     active_text_col

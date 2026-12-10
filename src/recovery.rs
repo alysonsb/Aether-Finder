@@ -53,6 +53,21 @@ impl DeepFileFilter {
         DeepFileFilter::Archives,
     ];
 
+    pub fn label_lang(self, lang: crate::i18n::Lang) -> &'static str {
+        match (lang, self) {
+            (crate::i18n::Lang::Pt, DeepFileFilter::All) => "Todos",
+            (crate::i18n::Lang::Pt, DeepFileFilter::Photos) => "Fotos",
+            (crate::i18n::Lang::Pt, DeepFileFilter::Documents) => "Documentos",
+            (crate::i18n::Lang::Pt, DeepFileFilter::Videos) => "Vídeos",
+            (crate::i18n::Lang::Pt, DeepFileFilter::Archives) => "Compactados",
+            (crate::i18n::Lang::En, DeepFileFilter::All) => "All",
+            (crate::i18n::Lang::En, DeepFileFilter::Photos) => "Photos",
+            (crate::i18n::Lang::En, DeepFileFilter::Documents) => "Documents",
+            (crate::i18n::Lang::En, DeepFileFilter::Videos) => "Videos",
+            (crate::i18n::Lang::En, DeepFileFilter::Archives) => "Archives",
+        }
+    }
+
     pub fn label(self) -> &'static str {
         match self {
             DeepFileFilter::All => "Todos",

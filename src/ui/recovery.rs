@@ -489,7 +489,7 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                                     if ui
                                         .add(
                                             Button::new(
-                                                RichText::new(f.label()).size(11.5).color(if sel {
+                                                RichText::new(f.label_lang(lang)).size(11.5).color(if sel {
                                                     Color32::WHITE
                                                 } else {
                                                     p.text_secondary

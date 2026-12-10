@@ -144,16 +144,18 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                 });
                                 ui.add_space(4.0);
                                 ui.label(
-                                    RichText::new(
+                                    RichText::new(tr(
+                                        lang,
                                         "ATENÇÃO: Todos os arquivos deste armazenamento externo serão apagados permanentemente.",
-                                    )
+                                        "WARNING: All files on this external storage will be permanently erased.",
+                                    ))
                                     .size(11.5)
                                     .color(p.text_secondary),
                                 );
                                 ui.add_space(10.0);
 
                                 ui.horizontal(|ui| {
-                                    ui.label(RichText::new("Nome:").size(12.0).color(p.text_muted));
+                                    ui.label(RichText::new(tr(lang, "Nome:", "Name:")).size(12.0).color(p.text_muted));
                                     ui.add(
                                         TextEdit::singleline(&mut draft.label)
                                             .id(egui::Id::new("disk_format_label"))
@@ -162,7 +164,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                     );
                                     ui.add_space(10.0);
                                     ui.label(
-                                        RichText::new("Sistema:").size(12.0).color(p.text_muted),
+                                        RichText::new(tr(lang, "Sistema:", "File system:")).size(12.0).color(p.text_muted),
                                     );
                                     for fs_opt in [FormatFs::ExFat, FormatFs::Ntfs, FormatFs::Fat32]
                                     {
@@ -189,7 +191,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
 
                                     ui.add_space(10.0);
                                     ui.label(
-                                        RichText::new("Tabela:").size(12.0).color(p.text_muted),
+                                        RichText::new(tr(lang, "Tabela:", "Scheme:")).size(12.0).color(p.text_muted),
                                     );
                                     for sch in [PartitionScheme::Gpt, PartitionScheme::Mbr] {
                                         let sel = draft.scheme == sch;
@@ -216,11 +218,15 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
 
                                 ui.add_space(8.0);
                                 ui.horizontal(|ui| {
-                                    ui.checkbox(&mut draft.quick, "Formatação rápida");
+                                    ui.checkbox(&mut draft.quick, tr(lang, "Formatação rápida", "Quick format"));
                                     ui.add_space(12.0);
                                     ui.checkbox(
                                         &mut draft.diskpart_clean,
-                                        "Limpeza profunda DiskPart (clean + recriar partição)",
+                                        tr(
+                                            lang,
+                                            "Limpeza profunda DiskPart (clean + recriar partição)",
+                                            "Deep DiskPart clean (clean + recreate partition)",
+                                        ),
                                     );
                                 });
 
@@ -229,7 +235,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                     if ui
                                         .add(
                                             Button::new(
-                                                RichText::new("Confirmar e Formatar")
+                                                RichText::new(tr(lang, "Confirmar e Formatar", "Confirm & Format"))
                                                     .strong()
                                                     .color(Color32::WHITE),
                                             )
@@ -252,7 +258,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                     if ui
                                         .add(
                                             Button::new(
-                                                RichText::new("Cancelar").color(p.text_secondary),
+                                                RichText::new(tr(lang, "Cancelar", "Cancel")).color(p.text_secondary),
                                             )
                                             .fill(p.bg_input)
                                             .corner_radius(CornerRadius::same(8)),
@@ -404,7 +410,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                                 .show(ui, |ui| {
                                                     ui.horizontal(|ui| {
                                                         let vtitle = if vol.label.is_empty() {
-                                                            format!("Disco Local ({})", vol.letter)
+                                                            format!("{} ({})", tr(lang, "Disco Local", "Local Disk"), vol.letter)
                                                         } else {
                                                             format!("{} ({})", vol.label, vol.letter)
                                                         };
@@ -416,9 +422,10 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                                         );
                                                         ui.label(
                                                             RichText::new(format!(
-                                                                "{}  •  {} livres de {}",
+                                                                "{}  •  {} {} {}",
                                                                 vol.fs_type,
                                                                 format_size(vol.free_bytes),
+                                                                tr(lang, "livres de", "free of"),
                                                                 format_size(vol.total_bytes)
                                                             ))
                                                             .size(11.5)
@@ -513,7 +520,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                                             let mut cancel_r = false;
                                                             ui.horizontal(|ui| {
                                                                 ui.label(
-                                                                    RichText::new("Novo nome:")
+                                                                    RichText::new(tr(lang, "Novo nome:", "New name:"))
                                                                         .size(11.5)
                                                                         .color(p.text_muted),
                                                                 );
@@ -528,7 +535,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                                                 if ui
                                                                     .add(
                                                                         Button::new(
-                                                                            RichText::new("Salvar")
+                                                                            RichText::new(tr(lang, "Salvar", "Save"))
                                                                                 .size(11.0)
                                                                                 .color(Color32::WHITE),
                                                                         )
@@ -542,7 +549,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                                                     save_r = true;
                                                                 }
                                                                 if ui
-                                                                    .button("Cancelar")
+                                                                    .button(tr(lang, "Cancelar", "Cancel"))
                                                                     .clicked()
                                                                 {
                                                                     cancel_r = true;
@@ -570,7 +577,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                         ui.horizontal(|ui| {
                             ui.spinner();
                             ui.label(
-                                RichText::new("Carregando discos...")
+                                RichText::new(tr(lang, "Carregando discos...", "Loading disks..."))
                                     .size(13.0)
                                     .color(p.text_muted),
                             );

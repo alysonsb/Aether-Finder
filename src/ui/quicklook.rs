@@ -193,20 +193,25 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
             mut new_rgb,
             mut picking_color_for,
         } => {
+            let lang = app.lang();
             let mut close = false;
             let mut config_dirty = false;
             let mut delete_id: Option<String> = None;
             let mut add_new = false;
             let mut reset_defaults = false;
 
-            Window::new("Personalizar Etiquetas")
+            Window::new(tr(lang, "Personalizar Etiquetas", "Customize Tags"))
                 .collapsible(false)
                 .resizable(false)
                 .anchor(Align2::CENTER_CENTER, vec2(0.0, 0.0))
                 .fixed_size(vec2(410.0, 420.0))
                 .show(ctx, |ui| {
                     ui.label(
-                        RichText::new("Renomeie, troque cores ou crie novas etiquetas:")
+                        RichText::new(tr(
+                            lang,
+                            "Renomeie, troque cores ou crie novas etiquetas:",
+                            "Rename, change colors, or create new tags:",
+                        ))
                             .size(12.0)
                             .color(p.text_muted),
                     );
@@ -338,7 +343,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
 
                     // Create new custom tag
                     ui.label(
-                        RichText::new("Nova Etiqueta")
+                        RichText::new(tr(lang, "Nova Etiqueta", "New Tag"))
                             .strong()
                             .size(12.0)
                             .color(p.text_primary),
@@ -372,7 +377,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                             TextEdit::singleline(&mut new_name)
                                 .id(egui::Id::new("new_tag_name_input"))
                                 .desired_width((ui.available_width() - 96.0).max(140.0))
-                                .hint_text("Ex.: Urgente, Financeiro..."),
+                                .hint_text(tr(lang, "Ex.: Urgente, Financeiro...", "e.g. Urgent, Finance...")),
                         );
                         if te.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
                             add_new = true;
@@ -380,7 +385,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                         if ui
                             .add_enabled(
                                 !new_name.trim().is_empty(),
-                                Button::new(RichText::new("+ Adicionar").color(p.text_on_accent))
+                                Button::new(RichText::new(tr(lang, "+ Adicionar", "+ Add")).color(p.text_on_accent))
                                     .fill(p.accent)
                                     .corner_radius(CornerRadius::same(8)),
                             )
@@ -395,7 +400,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                         if ui
                             .add(
                                 Button::new(
-                                    RichText::new("Restaurar Padrão")
+                                    RichText::new(tr(lang, "Restaurar Padrão", "Reset Defaults"))
                                         .size(11.5)
                                         .color(p.text_secondary),
                                 )
@@ -412,7 +417,7 @@ pub fn render_dialogs(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalette) 
                             if ui
                                 .add(
                                     Button::new(
-                                        RichText::new("Concluir")
+                                        RichText::new(tr(lang, "Concluir", "Done"))
                                             .strong()
                                             .color(p.text_on_accent),
                                     )
