@@ -5,6 +5,7 @@ use egui::{
 use std::path::PathBuf;
 
 use crate::fs_engine::format_size;
+use crate::i18n::tr;
 use crate::recovery::{
     launch_winfr_deep_scan, open_winfr_in_ms_store, spawn_install_winfr, spawn_restore_items,
     DeepFileFilter, DeletedItem,
@@ -50,6 +51,7 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
     let sel_count = sel_items.len();
     let sel_bytes: u64 = sel_items.iter().map(|i| i.size_bytes).sum();
 
+    let lang = app.lang();
     // Docked bottom GREEN action bar when 1+ deleted files are selected!
     if sel_count > 0 {
         let green = Color32::from_rgb(40, 185, 86);
@@ -83,7 +85,7 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                                     .add_enabled(
                                         !app.recovery.restoring,
                                         Button::new(
-                                            RichText::new("Restaurar no Local Original")
+                                            RichText::new(tr(lang, "Restaurar no Local Original", "Restore to Original Location"))
                                                 .strong()
                                                 .size(12.0)
                                                 .color(green),
@@ -100,7 +102,7 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                                     .add_enabled(
                                         !app.recovery.restoring,
                                         Button::new(
-                                            RichText::new("Salvar na Mesa")
+                                            RichText::new(tr(lang, "Salvar na Mesa", "Save to Desktop"))
                                                 .size(12.0)
                                                 .color(Color32::WHITE),
                                         )
@@ -146,15 +148,17 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
             ui.horizontal(|ui| {
                 ui.vertical(|ui| {
                     ui.label(
-                        RichText::new("Recuperar Arquivos Apagados")
+                        RichText::new(tr(lang, "Recuperar Arquivos Apagados", "Recover Deleted Files"))
                             .size(20.0)
                             .strong()
                             .color(p.text_primary),
                     );
                     ui.label(
-                        RichText::new(
+                        RichText::new(tr(
+                            lang,
                             "Restaure itens da Lixeira com 1 clique ou faça varredura profunda em discos e pendrives.",
-                        )
+                            "Restore Recycle Bin items in 1 click or run a deep scan on drives and USB sticks.",
+                        ))
                         .size(12.0)
                         .color(p.text_muted),
                     );
@@ -166,9 +170,9 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                             !app.recovery.scanning,
                             Button::new(
                                 RichText::new(if app.recovery.scanning {
-                                    "Analisando..."
+                                    tr(lang, "Analisando...", "Scanning...")
                                 } else {
-                                    "Atualizar"
+                                    tr(lang, "Atualizar", "Refresh")
                                 })
                                 .size(12.0)
                                 .color(p.text_primary),
@@ -203,7 +207,7 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                                     .map(|r| (r.items.len(), r.total_bytes))
                                     .unwrap_or((0, 0));
                                 ui.label(
-                                    RichText::new("Recuperação Rápida (Lixeira)")
+                                    RichText::new(tr(lang, "Recuperação Rápida (Lixeira)", "Quick Recovery (Recycle Bin)"))
                                         .strong()
                                         .size(14.5)
                                         .color(p.text_primary),
@@ -211,8 +215,9 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                                 ui.add_space(6.0);
                                 ui.label(
                                     RichText::new(format!(
-                                        "{} itens  •  {}",
+                                        "{} {}  •  {}",
                                         cnt,
+                                        tr(lang, "itens", "items"),
                                         format_size(bytes)
                                     ))
                                     .size(12.0)
@@ -233,7 +238,7 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                                                 .id(egui::Id::new("recovery_search_input"))
                                                 .desired_width(175.0)
                                                 .frame(false)
-                                                .hint_text("Filtrar arquivos apagados..."),
+                                                .hint_text(tr(lang, "Filtrar arquivos apagados...", "Filter deleted files...")),
                                             );
                                         });
                                 });
@@ -268,9 +273,11 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
 
                                 if filtered.is_empty() {
                                     ui.label(
-                                        RichText::new(
+                                        RichText::new(tr(
+                                            lang,
                                             "Nenhum arquivo apagado encontrado na Lixeira.",
-                                        )
+                                            "No deleted files found in the Recycle Bin.",
+                                        ))
                                         .size(12.5)
                                         .color(p.text_muted),
                                     );
@@ -401,9 +408,11 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                         .show(ui, |ui| {
                             ui.horizontal(|ui| {
                                 ui.label(
-                                    RichText::new(
+                                    RichText::new(tr(
+                                        lang,
                                         "Varredura Profunda (Excluídos Permanentemente / Pendrive Formatado)",
-                                    )
+                                        "Deep Scan (Permanently Deleted / Formatted Drive)",
+                                    ))
                                     .strong()
                                     .size(14.5)
                                     .color(p.text_primary),
@@ -411,9 +420,11 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                             });
                             ui.add_space(4.0);
                             ui.label(
-                                RichText::new(
+                                RichText::new(tr(
+                                    lang,
                                     "Usa o motor oficial Windows File Recovery (Microsoft) para recuperar arquivos já esvaziados da Lixeira ou de unidades formatadas.",
-                                )
+                                    "Uses Microsoft's official Windows File Recovery engine to recover permanently deleted files or formatted drives.",
+                                ))
                                 .size(11.5)
                                 .color(p.text_muted),
                             );
@@ -421,7 +432,7 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
 
                             ui.horizontal(|ui| {
                                 ui.label(
-                                    RichText::new("Unidade de origem:")
+                                    RichText::new(tr(lang, "Unidade de origem:", "Source drive:"))
                                         .size(12.0)
                                         .color(p.text_secondary),
                                 );
@@ -454,7 +465,7 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                             ui.add_space(8.0);
                             ui.horizontal(|ui| {
                                 ui.label(
-                                    RichText::new("Salvar recuperados em:")
+                                    RichText::new(tr(lang, "Salvar recuperados em:", "Save recovered to:"))
                                         .size(12.0)
                                         .color(p.text_secondary),
                                 );
@@ -469,7 +480,7 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                             ui.add_space(8.0);
                             ui.horizontal(|ui| {
                                 ui.label(
-                                    RichText::new("Tipo de arquivo:")
+                                    RichText::new(tr(lang, "Tipo de arquivo:", "File type:"))
                                         .size(12.0)
                                         .color(p.text_secondary),
                                 );
@@ -497,7 +508,11 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                             ui.add_space(8.0);
                             ui.checkbox(
                                 &mut app.recovery.deep_extensive,
-                                "Modo Profundo (/extensive — recomendado para pendrives FAT32/exFAT ou discos formatados)",
+                                tr(
+                                    lang,
+                                    "Modo Profundo (/extensive — recomendado para pendrives FAT32/exFAT ou discos formatados)",
+                                    "Deep Mode (/extensive — recommended for FAT32/exFAT USB or formatted drives)",
+                                ),
                             );
 
                             ui.add_space(10.0);
@@ -541,7 +556,7 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                                     if ui
                                         .add(
                                             Button::new(
-                                                RichText::new("Iniciar Varredura Profunda")
+                                                RichText::new(tr(lang, "Iniciar Varredura Profunda", "Start Deep Scan"))
                                                     .strong()
                                                     .color(Color32::WHITE),
                                             )
@@ -558,9 +573,11 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                                     if ui
                                         .add(
                                             Button::new(
-                                                RichText::new(
+                                                RichText::new(tr(
+                                                    lang,
                                                     "Baixar e Instalar Windows File Recovery",
-                                                )
+                                                    "Download & Install Windows File Recovery",
+                                                ))
                                                 .strong()
                                                 .color(Color32::WHITE),
                                             )
@@ -575,7 +592,7 @@ pub fn render_recovery_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPal
                                     if ui
                                         .add(
                                             Button::new(
-                                                RichText::new("Abrir na Microsoft Store")
+                                                RichText::new(tr(lang, "Abrir na Microsoft Store", "Open in Microsoft Store"))
                                                     .size(11.5)
                                                     .color(p.text_primary),
                                             )

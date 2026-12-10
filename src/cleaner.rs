@@ -11,6 +11,17 @@ pub enum StorageGroup {
 }
 
 impl StorageGroup {
+    pub fn label_lang(self, lang: crate::i18n::Lang) -> &'static str {
+        match (lang, self) {
+            (crate::i18n::Lang::Pt, StorageGroup::UserFiles) => "Seus arquivos",
+            (crate::i18n::Lang::Pt, StorageGroup::AppsAndCaches) => "Apps & Caches",
+            (crate::i18n::Lang::Pt, StorageGroup::System) => "Sistema Windows",
+            (crate::i18n::Lang::En, StorageGroup::UserFiles) => "Your files",
+            (crate::i18n::Lang::En, StorageGroup::AppsAndCaches) => "Apps & Caches",
+            (crate::i18n::Lang::En, StorageGroup::System) => "Windows System",
+        }
+    }
+
     pub fn label(self) -> &'static str {
         match self {
             StorageGroup::UserFiles => "Seus arquivos",
@@ -46,6 +57,21 @@ pub enum CleanCategoryKind {
 }
 
 impl CleanCategoryKind {
+    pub fn title_lang(&self, lang: crate::i18n::Lang) -> &'static str {
+        match (lang, self) {
+            (crate::i18n::Lang::Pt, Self::TempFiles) => "Temporários do Windows",
+            (crate::i18n::Lang::Pt, Self::DevCaches) => "Caches de Desenvolvimento",
+            (crate::i18n::Lang::Pt, Self::Installers) => "Instaladores em Downloads",
+            (crate::i18n::Lang::Pt, Self::LargeFiles) => "Arquivos Grandes (>100 MB)",
+            (crate::i18n::Lang::Pt, Self::OldDownloads) => "Downloads Antigos (>30d)",
+            (crate::i18n::Lang::En, Self::TempFiles) => "Windows Temp Files",
+            (crate::i18n::Lang::En, Self::DevCaches) => "Developer Caches",
+            (crate::i18n::Lang::En, Self::Installers) => "Downloads Installers",
+            (crate::i18n::Lang::En, Self::LargeFiles) => "Large Files (>100 MB)",
+            (crate::i18n::Lang::En, Self::OldDownloads) => "Old Downloads (>30d)",
+        }
+    }
+
     pub fn title(&self) -> &'static str {
         match self {
             Self::TempFiles => "Temporários do Windows",

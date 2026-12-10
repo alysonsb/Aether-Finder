@@ -10,6 +10,7 @@ use crate::disks::{
     PartitionScheme,
 };
 use crate::fs_engine::format_size;
+use crate::i18n::tr;
 use crate::state::AetherApp;
 use crate::theme::MacPalette;
 
@@ -48,19 +49,22 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
     egui::CentralPanel::default()
         .frame(content_frame)
         .show(ctx, |ui| {
+            let lang = app.lang();
             // Header row
             ui.horizontal(|ui| {
                 ui.vertical(|ui| {
                     ui.label(
-                        RichText::new("Utilitário de Disco")
+                        RichText::new(tr(lang, "Utilitário de Disco", "Disk Utility"))
                             .size(20.0)
                             .strong()
                             .color(p.text_primary),
                     );
                     ui.label(
-                        RichText::new(
+                        RichText::new(tr(
+                            lang,
                             "Gerencie discos internos, pendrives, formatação DiskPart e imagens ISO / VHDX.",
-                        )
+                            "Manage internal drives, USB sticks, DiskPart formatting and ISO / VHDX images.",
+                        ))
                         .size(12.0)
                         .color(p.text_muted),
                     );
@@ -72,9 +76,9 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                             !app.disks.scanning,
                             Button::new(
                                 RichText::new(if app.disks.scanning {
-                                    "Atualizando..."
+                                    tr(lang, "Atualizando...", "Refreshing...")
                                 } else {
-                                    "Atualizar Discos"
+                                    tr(lang, "Atualizar Discos", "Refresh Disks")
                                 })
                                 .size(12.0)
                                 .color(p.text_primary),
@@ -264,7 +268,11 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
 
                     // 1. Physical Disks List
                     ui.label(
-                        RichText::new("DISCOS E ARMAZENAMENTO EXTERNO")
+                        RichText::new(tr(
+                            lang,
+                            "DISCOS E ARMAZENAMENTO EXTERNO",
+                            "DISKS & EXTERNAL STORAGE",
+                        ))
                             .size(11.0)
                             .strong()
                             .color(p.text_muted),
@@ -318,7 +326,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                         pill_tag(
                                             ui,
                                             if healthy {
-                                                "Saudável"
+                                                tr(lang, "Saudável", "Healthy")
                                             } else {
                                                 &disk.health_status
                                             },
@@ -331,7 +339,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                         if disk.is_system {
                                             pill_tag(
                                                 ui,
-                                                "Sistema (Protegido)",
+                                                tr(lang, "Sistema (Protegido)", "System (Protected)"),
                                                 Color32::from_rgb(255, 159, 10),
                                             );
                                         }
@@ -341,7 +349,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                                 if ui
                                                     .add(
                                                         Button::new(
-                                                            RichText::new("Formatar / DiskPart")
+                                                            RichText::new(tr(lang, "Formatar / DiskPart", "Format / DiskPart"))
                                                                 .size(11.5)
                                                                 .color(p.danger),
                                                         )
@@ -426,7 +434,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                                                 {
                                                                     if small_btn(
                                                                         ui,
-                                                                        "Ejetar",
+                                                                        tr(lang, "Ejetar", "Eject"),
                                                                         p,
                                                                     ) {
                                                                         eject_letter =
@@ -436,20 +444,20 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                                                 if !disk.is_system {
                                                                     if small_btn(
                                                                         ui,
-                                                                        "Reparar",
+                                                                        tr(lang, "Reparar", "Repair"),
                                                                         p,
                                                                     ) {
                                                                         repair_letter =
                                                                             Some(vol.letter.clone());
                                                                     }
                                                                 }
-                                                                if small_btn(ui, "Renomear", p) {
+                                                                if small_btn(ui, tr(lang, "Renomear", "Rename"), p) {
                                                                     app.disks.rename_target = Some((
                                                                         vol.letter.clone(),
                                                                         vol.label.clone(),
                                                                     ));
                                                                 }
-                                                                if small_btn(ui, "Abrir", p) {
+                                                                if small_btn(ui, tr(lang, "Abrir", "Open"), p) {
                                                                     open_drive_dir = Some(
                                                                         PathBuf::from(format!(
                                                                             "{}\\",
@@ -573,7 +581,11 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
 
                     // 2. Disk Images Section (Mount ISO/IMG/VHDX + Create VHDX)
                     ui.label(
-                        RichText::new("IMAGENS DE DISCO (.ISO, .IMG, .VHDX)")
+                        RichText::new(tr(
+                            lang,
+                            "IMAGENS DE DISCO (.ISO, .IMG, .VHDX)",
+                            "DISK IMAGES (.ISO, .IMG, .VHDX)",
+                        ))
                             .size(11.0)
                             .strong()
                             .color(p.text_muted),
@@ -589,15 +601,17 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                             .stroke(Stroke::new(1.0_f32, p.border_subtle))
                             .show(&mut cols[0], |ui| {
                                 ui.label(
-                                    RichText::new("Montar Imagem")
+                                    RichText::new(tr(lang, "Montar Imagem", "Mount Image"))
                                         .strong()
                                         .size(14.0)
                                         .color(p.text_primary),
                                 );
                                 ui.label(
-                                    RichText::new(
+                                    RichText::new(tr(
+                                        lang,
                                         "Monte arquivos .iso, .img, .vhd ou .vhdx como unidade virtual.",
-                                    )
+                                        "Mount .iso, .img, .vhd or .vhdx files as a virtual drive.",
+                                    ))
                                     .size(11.5)
                                     .color(p.text_muted),
                                 );
@@ -607,12 +621,12 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                         TextEdit::singleline(&mut app.disks.mount_path_input)
                                             .id(egui::Id::new("mount_iso_input"))
                                             .desired_width((ui.available_width() - 95.0).max(120.0))
-                                            .hint_text("C:\\caminho\\imagem.iso"),
+                                            .hint_text("C:\\path\\image.iso"),
                                     );
                                     if ui
                                         .add(
                                             Button::new(
-                                                RichText::new("Procurar...")
+                                                RichText::new(tr(lang, "Procurar...", "Browse..."))
                                                     .size(11.5)
                                                     .color(p.text_primary),
                                             )
@@ -633,7 +647,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                     .add_enabled(
                                         valid,
                                         Button::new(
-                                            RichText::new("Montar Imagem")
+                                            RichText::new(tr(lang, "Montar Imagem", "Mount Image"))
                                                 .strong()
                                                 .color(Color32::WHITE),
                                         )
@@ -655,15 +669,17 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                             .stroke(Stroke::new(1.0_f32, p.border_subtle))
                             .show(&mut cols[1], |ui| {
                                 ui.label(
-                                    RichText::new("Criar Disco Virtual (.vhdx)")
+                                    RichText::new(tr(lang, "Criar Disco Virtual (.vhdx)", "Create Virtual Disk (.vhdx)"))
                                         .strong()
                                         .size(14.0)
                                         .color(p.text_primary),
                                 );
                                 ui.label(
-                                    RichText::new(
+                                    RichText::new(tr(
+                                        lang,
                                         "Cria uma imagem expansível já formatada e montada no Windows.",
-                                    )
+                                        "Creates a dynamically expanding virtual disk formatted and mounted in Windows.",
+                                    ))
                                     .size(11.5)
                                     .color(p.text_muted),
                                 );
@@ -672,12 +688,12 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                     TextEdit::singleline(&mut app.disks.vhdx_path_input)
                                         .id(egui::Id::new("create_vhdx_path"))
                                         .desired_width(f32::INFINITY)
-                                        .hint_text("C:\\...\\DiscoVirtual.vhdx"),
+                                        .hint_text("C:\\...\\VirtualDisk.vhdx"),
                                 );
                                 ui.add_space(8.0);
                                 ui.horizontal(|ui| {
                                     ui.label(
-                                        RichText::new("Tamanho:").size(11.5).color(p.text_muted),
+                                        RichText::new(tr(lang, "Tamanho:", "Size:")).size(11.5).color(p.text_muted),
                                     );
                                     for gb in [2_u32, 5, 10, 20] {
                                         let sel = app.disks.vhdx_size_gb == gb;
@@ -729,7 +745,7 @@ pub fn render_disks_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPalett
                                     .add_enabled(
                                         valid,
                                         Button::new(
-                                            RichText::new("Criar e Montar")
+                                            RichText::new(tr(lang, "Criar e Montar", "Create & Mount"))
                                                 .strong()
                                                 .color(Color32::WHITE),
                                         )

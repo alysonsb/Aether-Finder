@@ -6,6 +6,7 @@ use std::path::PathBuf;
 
 use crate::cleaner::{CleanCategoryKind, StorageGroup};
 use crate::fs_engine::format_size;
+use crate::i18n::tr;
 use crate::state::AetherApp;
 use crate::theme::MacPalette;
 
@@ -53,6 +54,7 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                 .id_salt("smart_clean_scroll")
                 .auto_shrink([false, false])
                 .show(ui, |ui| {
+                    let lang = app.lang();
                     let busy = app.smart_clean.scanning || app.smart_clean.cleaning;
 
                     // =========================================================
@@ -61,15 +63,17 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                     ui.horizontal(|ui| {
                         ui.vertical(|ui| {
                             ui.label(
-                                RichText::new("Limpeza Inteligente")
+                                RichText::new(tr(lang, "Limpeza Inteligente", "Smart Clean"))
                                     .strong()
                                     .size(20.0)
                                     .color(p.text_primary),
                             );
                             ui.label(
-                                RichText::new(
+                                RichText::new(tr(
+                                    lang,
                                     "Selecione um ou mais cartões abaixo para liberar espaço — tudo vai com segurança para a Lixeira.",
-                                )
+                                    "Select one or more cards below to free up space — everything goes safely to the Recycle Bin.",
+                                ))
                                 .size(12.0)
                                 .color(p.text_secondary),
                             );
@@ -77,11 +81,11 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
 
                         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                             let btn_lbl = if app.smart_clean.cleaning {
-                                "Limpando..."
+                                tr(lang, "Limpando...", "Cleaning...")
                             } else if app.smart_clean.scanning {
-                                "Analisando..."
+                                tr(lang, "Analisando...", "Scanning...")
                             } else {
-                                "Analisar Novamente"
+                                tr(lang, "Analisar Novamente", "Scan Again")
                             };
                             if ui
                                 .add_enabled(
@@ -149,11 +153,14 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                                     ui.add_space(4.0);
                                     ui.label(
                                         RichText::new(format!(
-                                            "livres de {} em {} ({})  ·  {} usados",
+                                            "{} {} {} {} ({})  ·  {} {}",
+                                            tr(lang, "livres de", "free of"),
                                             format_size(drive.total_bytes),
+                                            tr(lang, "em", "on"),
                                             drive.label,
                                             drive.letter,
-                                            format_size(used)
+                                            format_size(used),
+                                            tr(lang, "usados", "used")
                                         ))
                                         .size(12.5)
                                         .color(p.text_secondary),
@@ -164,9 +171,9 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                                         |ui| {
                                             ui.spacing_mut().item_spacing.x = 8.0;
                                             let exp_lbl = if app.smart_clean.breakdown_expanded {
-                                                "Ocultar detalhes"
+                                                tr(lang, "Ocultar detalhes", "Hide details")
                                             } else {
-                                                "Ver o que ocupa espaço"
+                                                tr(lang, "Ver o que ocupa espaço", "Inspect storage")
                                             };
                                             if ui
                                                 .add(
@@ -196,7 +203,8 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                                                     .add(
                                                         Button::new(
                                                             RichText::new(format!(
-                                                                "Limpar Itens Seguros ({})",
+                                                                "{} ({})",
+                                                                tr(lang, "Limpar Itens Seguros", "Clean Safe Items"),
                                                                 format_size(reclaimable_safe)
                                                             ))
                                                             .strong()
@@ -290,13 +298,13 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                                     legend_dot(
                                         ui,
                                         Color32::from_rgb(56, 208, 122),
-                                        &format!("Pode liberar {}", format_size(reclaimable_safe)),
+                                        &format!("{} {}", tr(lang, "Pode liberar", "Reclaimable"), format_size(reclaimable_safe)),
                                         p,
                                     );
                                     if clickable_legend_dot(
                                         ui,
                                         Color32::from_rgb(134, 114, 255),
-                                        &format!("Seus arquivos {}", format_size(user_files)),
+                                        &format!("{} {}", tr(lang, "Seus arquivos", "Your files"), format_size(user_files)),
                                         p,
                                     ) {
                                         app.smart_clean.breakdown_expanded = true;
@@ -322,7 +330,7 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                                     if clickable_legend_dot(
                                         ui,
                                         Color32::from_rgb(245, 166, 35),
-                                        "Sistema Windows",
+                                        tr(lang, "Sistema Windows", "Windows System"),
                                         p,
                                     ) {
                                         app.smart_clean.breakdown_expanded = true;
@@ -335,7 +343,7 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                                     legend_dot(
                                         ui,
                                         p.bg_input,
-                                        &format!("Livre {}", format_size(drive.free_bytes)),
+                                        &format!("{} {}", tr(lang, "Livre", "Free"), format_size(drive.free_bytes)),
                                         p,
                                     );
                                 });
@@ -349,7 +357,7 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                                     ui.horizontal(|ui| {
                                         ui.spacing_mut().item_spacing.x = 6.0;
                                         let all_sel = app.smart_clean.breakdown_filter.is_none();
-                                        if breakdown_filter_pill(ui, "Todos", all_sel, p) {
+                                        if breakdown_filter_pill(ui, tr(lang, "Todos", "All"), all_sel, p) {
                                             app.smart_clean.breakdown_filter = None;
                                         }
                                         for grp in [
@@ -358,7 +366,7 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                                             StorageGroup::System,
                                         ] {
                                             let sel = app.smart_clean.breakdown_filter == Some(grp);
-                                            if breakdown_filter_pill(ui, grp.label(), sel, p) {
+                                            if breakdown_filter_pill(ui, grp.label_lang(lang), sel, p) {
                                                 app.smart_clean.breakdown_filter =
                                                     if sel { None } else { Some(grp) };
                                             }
@@ -371,7 +379,7 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                                                     .add_enabled(
                                                         !app.smart_clean.breakdown_scanning,
                                                         Button::new(
-                                                            RichText::new("Reanalisar")
+                                                            RichText::new(tr(lang, "Reanalisar", "Rescan"))
                                                                 .size(11.0)
                                                                 .color(p.text_secondary),
                                                         )
@@ -523,7 +531,7 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                                                         if b_ui
                                                             .add(
                                                                 Button::new(
-                                                                    RichText::new("Abrir Pasta")
+                                                                    RichText::new(tr(lang, "Abrir Pasta", "Open Folder"))
                                                                         .size(11.0)
                                                                         .color(p.text_primary),
                                                                 )
@@ -572,9 +580,9 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                             ui.spinner();
                             ui.add_space(10.0);
                             let msg = if app.smart_clean.cleaning {
-                                "Movendo arquivos para a Lixeira em segundo plano..."
+                                tr(lang, "Movendo arquivos para a Lixeira em segundo plano...", "Moving files to Recycle Bin in background...")
                             } else {
-                                "Analisando caches, temporários e instaladores..."
+                                tr(lang, "Analisando caches, temporários e instaladores...", "Scanning caches, temp files and installers...")
                             };
                             ui.label(RichText::new(msg).size(13.0).color(p.text_secondary));
                         });
@@ -590,7 +598,7 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                     // =========================================================
                     section_badge_header(
                         ui,
-                        "Seguro para limpar",
+                        tr(lang, "Seguro para limpar", "Safe to clean"),
                         &format_size(report.reclaimable_safe_bytes),
                         Color32::from_rgb(48, 209, 118),
                         p,
@@ -609,7 +617,7 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                         ui.spacing_mut().item_spacing = vec2(12.0, 12.0);
                         for cat in safe_cats {
                             let is_sel = app.smart_clean.selected_cats.contains(&cat.kind);
-                            if render_clean_card(ui, cat, is_sel, p) {
+                            if render_clean_card(ui, cat, is_sel, lang, p) {
                                 toggled_cat = Some(cat.kind);
                             }
                         }
@@ -622,7 +630,7 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                     // =========================================================
                     section_badge_header(
                         ui,
-                        "Sua decisão",
+                        tr(lang, "Sua decisão", "Your call"),
                         &format_size(report.reclaimable_call_bytes),
                         Color32::from_rgb(255, 178, 48),
                         p,
@@ -639,7 +647,7 @@ pub fn render_smart_clean_view(app: &mut AetherApp, ctx: &egui::Context, p: &Mac
                         ui.spacing_mut().item_spacing = vec2(12.0, 12.0);
                         for cat in call_cats {
                             let is_sel = app.smart_clean.selected_cats.contains(&cat.kind);
-                            if render_clean_card(ui, cat, is_sel, p) {
+                            if render_clean_card(ui, cat, is_sel, lang, p) {
                                 toggled_cat = Some(cat.kind);
                             }
                         }
@@ -674,9 +682,10 @@ fn render_selected_red_bar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPale
     let mut total_bytes = 0u64;
     let mut items_to_clean: Vec<(PathBuf, u64)> = Vec::new();
 
+    let lang = app.lang();
     for cat in &report.categories {
         if app.smart_clean.selected_cats.contains(&cat.kind) {
-            names.push(cat.kind.title());
+            names.push(cat.kind.title_lang(lang));
             total_items += cat.items.len();
             total_bytes += cat.total_bytes;
             for it in &cat.items {
@@ -708,10 +717,12 @@ fn render_selected_red_bar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPale
             red_bar.show(ui, |ui| {
                 ui.horizontal_centered(|ui| {
                     let summary = format!(
-                        "{}  ·  {} item(ns)  ·  {} serão liberados",
+                        "{}  ·  {} {}  ·  {} {}",
                         names.join(", "),
                         total_items,
-                        format_size(total_bytes)
+                        tr(lang, "item(ns)", "item(s)"),
+                        format_size(total_bytes),
+                        tr(lang, "serão liberados", "will be freed")
                     );
                     ui.label(
                         RichText::new(summary)
@@ -726,7 +737,7 @@ fn render_selected_red_bar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPale
                         if ui
                             .add(
                                 Button::new(
-                                    RichText::new("Cancelar").size(12.0).color(Color32::WHITE),
+                                    RichText::new(tr(lang, "Cancelar", "Cancel")).size(12.0).color(Color32::WHITE),
                                 )
                                 .fill(Color32::from_rgba_unmultiplied(0, 0, 0, 55))
                                 .corner_radius(CornerRadius::same(8))
@@ -742,7 +753,8 @@ fn render_selected_red_bar(app: &mut AetherApp, ctx: &egui::Context, p: &MacPale
                                 total_items > 0,
                                 Button::new(
                                     RichText::new(format!(
-                                        "Excluir ({})",
+                                        "{} ({})",
+                                        tr(lang, "Excluir", "Clean"),
                                         format_size(total_bytes)
                                     ))
                                     .strong()
@@ -773,6 +785,7 @@ fn render_clean_card(
     ui: &mut Ui,
     cat: &crate::cleaner::CleanCategory,
     selected: bool,
+    lang: crate::i18n::Lang,
     p: &MacPalette,
 ) -> bool {
     let card_w = 248.0_f32;
@@ -853,14 +866,14 @@ fn render_clean_card(
     ui.painter().text(
         pos2(rect.center().x, rect.min.y + 74.0),
         Align2::CENTER_CENTER,
-        cat.kind.title(),
+        cat.kind.title_lang(lang),
         FontId::proportional(13.0),
         p.text_primary,
     );
     ui.painter().text(
         pos2(rect.center().x, rect.min.y + 92.0),
         Align2::CENTER_CENTER,
-        format!("{} itens · clique para selecionar", cat.items.len()),
+        format!("{} {}", cat.items.len(), tr(lang, "itens · clique para selecionar", "items · click to select")),
         FontId::proportional(10.5),
         p.text_muted,
     );
@@ -875,13 +888,13 @@ fn render_clean_card(
 
     let (pill_txt, pill_bg, pill_fg) = if cat.kind.is_safe() {
         (
-            "Seguro",
+            tr(lang, "Seguro", "Safe"),
             Color32::from_rgba_unmultiplied(48, 209, 118, 34),
             Color32::from_rgb(48, 209, 118),
         )
     } else {
         (
-            "Revisar",
+            tr(lang, "Revisar", "Review"),
             Color32::from_rgba_unmultiplied(255, 178, 48, 34),
             Color32::from_rgb(255, 178, 48),
         )

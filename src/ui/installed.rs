@@ -5,6 +5,7 @@ use egui::{
 use std::path::PathBuf;
 
 use crate::fs_engine::format_size;
+use crate::i18n::tr;
 use crate::installed::{launch_uninstaller, InstalledSort};
 use crate::state::AetherApp;
 use crate::theme::MacPalette;
@@ -26,6 +27,7 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
     egui::CentralPanel::default()
         .frame(content_frame)
         .show(ctx, |ui| {
+            let lang = app.lang();
             // Scanning state
             if app.installed.scanning && app.installed.report.is_none() {
                 ui.centered_and_justified(|ui| {
@@ -33,14 +35,22 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                         ui.spinner();
                         ui.add_space(10.0);
                         ui.label(
-                            RichText::new("Analisando programas e pacotes instalados...")
+                            RichText::new(tr(
+                                lang,
+                                "Analisando programas e pacotes instalados...",
+                                "Scanning installed apps and packages...",
+                            ))
                                 .size(14.0)
                                 .strong()
                                 .color(p.text_primary),
                         );
                         ui.add_space(4.0);
                         ui.label(
-                            RichText::new("Verificando Registro do Windows, WinGet, npm, pip e Cargo")
+                            RichText::new(tr(
+                                lang,
+                                "Verificando Registro do Windows, WinGet, npm, pip e Cargo",
+                                "Checking Windows Registry, WinGet, npm, pip and Cargo",
+                            ))
                                 .size(12.0)
                                 .color(p.text_muted),
                         );
@@ -62,7 +72,11 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
                         ui.label(
-                            RichText::new(format!("{} pacotes", report.items.len()))
+                            RichText::new(format!(
+                                "{} {}",
+                                report.items.len(),
+                                tr(lang, "pacotes", "packages")
+                            ))
                                 .size(22.0)
                                 .strong()
                                 .color(p.text_primary),
@@ -70,9 +84,11 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                         ui.add_space(8.0);
                         ui.label(
                             RichText::new(format!(
-                                "{} no Windows, de {} origens",
+                                "{} {} {} {}",
                                 format_size(report.total_bytes),
-                                report.by_source.len()
+                                tr(lang, "no Windows, de", "on Windows, from"),
+                                report.by_source.len(),
+                                tr(lang, "origens", "sources")
                             ))
                             .size(13.0)
                             .color(p.text_muted),
@@ -84,9 +100,9 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                                     !app.installed.scanning,
                                     Button::new(
                                         RichText::new(if app.installed.scanning {
-                                            "Analisando..."
+                                            tr(lang, "Analisando...", "Scanning...")
                                         } else {
-                                            "Atualizar"
+                                            tr(lang, "Atualizar", "Refresh")
                                         })
                                         .size(12.0)
                                         .color(p.text_primary),
@@ -197,7 +213,12 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                 ui.spacing_mut().item_spacing.x = 6.0;
 
                 let all_sel = app.installed.source_filter.is_none();
-                if filter_pill(ui, &format!("Todos  {}", report.items.len()), all_sel, p) {
+                if filter_pill(
+                    ui,
+                    &format!("{}  {}", tr(lang, "Todos", "All"), report.items.len()),
+                    all_sel,
+                    p,
+                ) {
                     app.installed.source_filter = None;
                 }
                 for (src, cnt, _) in &report.by_source {
@@ -234,7 +255,7 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                                         .id(egui::Id::new("installed_search_input"))
                                         .desired_width(185.0)
                                         .frame(false)
-                                        .hint_text("Buscar pacote ou pasta..."),
+                                        .hint_text(tr(lang, "Buscar pacote ou pasta...", "Search packages or folders...")),
                                 );
                             });
                         });
@@ -337,11 +358,11 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                     if paint_sortable_header(
                         ui,
                         name_rect,
-                        "Nome e Pasta Instalada",
+                        tr(lang, "Nome e Pasta Instalada", "Name & Install Folder"),
                         false,
                         name_active,
                         name_asc,
-                        "Ordenar por ordem alfabética (A–Z / Z–A)",
+                        tr(lang, "Ordenar por ordem alfabética (A–Z / Z–A)", "Sort alphabetically (A–Z / Z–A)"),
                         p,
                     ) {
                         app.installed.sort = if app.installed.sort == InstalledSort::NameAsc {
@@ -355,7 +376,7 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                     ui.painter().text(
                         pos2(x_src, hdr_r.center().y),
                         Align2::LEFT_CENTER,
-                        "Origem",
+                        tr(lang, "Origem", "Source"),
                         FontId::proportional(11.5),
                         p.text_muted,
                     );
@@ -371,11 +392,11 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                     if paint_sortable_header(
                         ui,
                         date_rect,
-                        "Instalado",
+                        tr(lang, "Instalado", "Installed"),
                         false,
                         date_active,
                         date_asc,
-                        "Ordenar por dia de instalação",
+                        tr(lang, "Ordenar por dia de instalação", "Sort by install date"),
                         p,
                     ) {
                         app.installed.sort = if app.installed.sort == InstalledSort::DateDesc {
@@ -398,11 +419,11 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                     if paint_sortable_header(
                         ui,
                         size_rect,
-                        "Armazenamento",
+                        tr(lang, "Armazenamento", "Storage"),
                         true,
                         size_active,
                         size_asc,
-                        "Ordenar por mais pesado ou mais leve",
+                        tr(lang, "Ordenar por mais pesado ou mais leve", "Sort by size"),
                         p,
                     ) {
                         app.installed.sort = if app.installed.sort == InstalledSort::SizeDesc {
@@ -416,7 +437,7 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                     ui.painter().text(
                         pos2(hdr_r.max.x - 14.0, hdr_r.center().y),
                         Align2::RIGHT_CENTER,
-                        "Ações",
+                        tr(lang, "Ações", "Actions"),
                         FontId::proportional(11.5),
                         p.text_muted,
                     );
@@ -581,7 +602,7 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                             if act_ui
                                 .add(
                                     Button::new(
-                                        RichText::new("Desinstalar")
+                                        RichText::new(tr(lang, "Desinstalar", "Uninstall"))
                                             .size(10.5)
                                             .color(p.danger),
                                     )
@@ -603,7 +624,7 @@ pub fn render_installed_view(app: &mut AetherApp, ctx: &egui::Context, p: &MacPa
                             if act_ui
                                 .add(
                                     Button::new(
-                                        RichText::new("Pasta")
+                                        RichText::new(tr(lang, "Pasta", "Folder"))
                                             .size(10.5)
                                             .color(p.text_primary),
                                     )
