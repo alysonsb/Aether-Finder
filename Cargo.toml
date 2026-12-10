@@ -1,0 +1,47 @@
+[package]
+name = "aether-finder"
+version = "0.2.0"
+edition = "2021"
+description = "A lightweight, GPU-accelerated macOS Finder-style file explorer and shell for Windows written in Rust"
+
+[[bin]]
+name = "aether-finder"
+path = "src/main.rs"
+
+[[bin]]
+name = "aether-shell"
+path = "src/shell_main.rs"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+egui = "0.31"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "ico"] }
+trash = "5"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+dirs = "6"
+open = "5"
+arboard = "3"
+raw-window-handle = "0.6"
+notify = "7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_FileSystem",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_ToolHelp",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
